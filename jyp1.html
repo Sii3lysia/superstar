@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a33"><title>SSJ Companion v3 · JYPNATION</title>
+<style>
+:root{--bg:#100d16;--panel:#1c1724;--panel2:#272031;--line:#3b3047;--text:#f7f2fb;--muted:#b7aabd;--pink:#d65cff;--gold:#f5cf58;--green:#78d7ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#30203b 0,#100d16 55%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:22px 14px 50px}
+main{max-width:850px;margin:auto}.brand{font-size:11px;letter-spacing:2px;color:#d9a0f3;font-weight:800}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0 18px}h1{font-size:28px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+button,input,select{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px;cursor:pointer}button.primary{background:linear-gradient(110deg,#a72dd4,#e04ed1);border:0;font-weight:750}.tabs,.toolbar,.filters,.actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{margin-bottom:14px}.tabs button{flex:1;min-width:120px}.tabs .active{background:#8d35b4;border-color:#c75be7}
+.panel{background:#1a1521df;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:13px;box-shadow:0 10px 30px #0003}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}.stat{background:var(--panel2);border-radius:13px;padding:12px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}
+.search{width:100%;background:#100d16;border:1px solid var(--line);border-radius:12px;color:white;padding:13px}.toolbar{margin:10px 0}.toolbar select{flex:1;min-width:130px;background:#100d16;color:white;border:1px solid var(--line);padding:10px;border-radius:10px}
+.filters{margin:10px 0}.chip{font-size:12px;padding:7px 10px;border-radius:99px}.chip.on{background:#67317b;border-color:#c75be7}
+.group{border:1px solid var(--line);border-radius:15px;overflow:hidden;margin:12px 0}.grouphead{padding:12px 14px;background:#241c2d;display:flex;justify-content:space-between;align-items:center;gap:10px}.grouphead strong{font-size:16px}.muted{color:var(--muted);font-size:12px}.progress{height:4px;background:#42354b}.progress i{display:block;height:100%;background:linear-gradient(90deg,#a83bd0,#ef66c9)}
+.item{display:flex;align-items:center;gap:11px;padding:12px 13px;border-top:1px solid #33283d}.item input[type=checkbox]{width:19px;height:19px;accent-color:#d65cff;flex:none}.itemmain{min-width:0;flex:1}.itemmain b{display:block;overflow-wrap:anywhere}.itemmain small{color:var(--muted);display:block;margin-top:3px}.grade{font-weight:800;color:var(--gold);min-width:30px;text-align:center}.empty{text-align:center;padding:30px;color:var(--muted)}
+.sort-handle{cursor:grab;touch-action:none;color:var(--muted);font-size:18px;padding:4px 7px;user-select:none}.movebtn{padding:5px 8px;font-size:12px;min-width:30px}.item.dragging,.group.dragging{opacity:.45;outline:2px dashed var(--pink)}.member-nav{display:flex;align-items:end;gap:6px}.member-nav label{flex:1}.member-nav button{margin-bottom:0;min-width:38px}.quick-note{font-size:11px;color:var(--muted);margin-top:4px}
+dialog{background:#1c1724;color:var(--text);border:1px solid #594365;border-radius:18px;width:min(94vw,520px);padding:20px}dialog::backdrop{background:#000a}dialog h2{margin:0 0 15px}label{display:block;color:var(--muted);font-size:12px;margin:12px 0}label input,label select{display:block;width:100%;margin-top:6px;padding:11px;background:#100d16;color:white;border:1px solid var(--line);border-radius:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.checklabel{display:flex;align-items:center;gap:8px}.checklabel input{width:auto;margin:0}.dialogactions{display:flex;justify-content:space-between;gap:8px;margin-top:18px}.right{display:flex;gap:7px}.tiny{font-size:12px;padding:7px 9px}.danger{color:#ff9d9d}.foot{color:var(--muted);font-size:11px;line-height:1.5;margin-top:18px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:18px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}h1{font-size:24px}}
+
+/* JYP edition: blue identity, visually distinct from the SMTOWN purple/pink edition */
+:root{--bg:#071426;--panel:#10233b;--panel2:#17314f;--line:#294b70;--text:#eef6ff;--muted:#a9c0d9;--pink:#4da3ff;--gold:#f5cf58;--green:#78d7ad}
+body{background:radial-gradient(ellipse at top,#153f6b 0,#071426 58%)}
+.brand{color:#83c4ff}
+button{border-color:var(--line);background:var(--panel2)}
+button.primary{background:linear-gradient(110deg,#1265c5,#28a4e8);color:#fff}
+.tabs .active{background:#155da8;border-color:#55aaff}
+.panel{background:#10233bed;border-color:var(--line)}
+.stat{background:var(--panel2)}
+.search,.toolbar select,label input,label select{background:#091a2d;border-color:var(--line)}
+.chip.on{background:#174e82;border-color:#55aaff}
+.group{border-color:var(--line)}
+.grouphead{background:#142b46}
+.progress{background:#29435e}
+.progress i{background:linear-gradient(90deg,#1675d1,#48b8f5)}
+.item{border-top-color:#203b58}
+.item input[type=checkbox]{accent-color:#42a5ff}
+dialog{background:#10233b;border-color:#3976ae}
+
+:root{--bg:#071426;--panel:#10233b;--panel2:#17314f;--line:#294b70;--text:#eef6ff;--muted:#a9c0d9;--pink:#4da3ff;--gold:#f5cf58;--green:#78d7ad}
+body{background:radial-gradient(ellipse at top,#153f6b 0,#071426 58%);color:var(--text)}
+.brand{color:#83c4ff}
+button.primary{background:linear-gradient(110deg,#1265c5,#28a4e8);color:#fff}
+.tabs button.active,.tabs .active{background:#155da8;border-color:#55aaff}
+.panel{background:#10233bed;border-color:var(--line)}
+.stat,.grouphead{background:#17314f}
+.search,.toolbar select,.filters select,input,select{border-color:var(--line)}
+.item input[type=checkbox]{accent-color:#42a5ff}
+.progress i{background:linear-gradient(90deg,#1675d1,#48b8f5)}
+</style></head>
+<body><main>
+<div class="brand">SUPERSTAR JYPNATION · COMPANION</div>
+<div class="top"><div><h1>Collection Manager</h1><div class="sub">手动更新 · 本地保存 · 不读取游戏账号</div></div><button onclick="exportData()">导出备份</button></div>
+<div class="tabs"><button id="songsTab" class="active" onclick="switchTab('songs')">♫ 歌曲清单</button><button id="cardsTab" onclick="switchTab('cards')">▣ 卡牌图鉴</button></div>
+<div id="songViews" class="tabs"><button id="allSongsTab" class="active" onclick="setSongView('all')">所有歌曲</button><button id="monthlySongsTab" onclick="setSongView('monthly')">月度挑战歌曲</button></div>
+<div class="stats"><div class="stat"><b id="total">0</b><span id="totalLabel">歌曲总数</span></div><div class="stat"><b id="owned">0</b><span id="ownedLabel">已完成</span></div><div class="stat"><b id="percent">0%</b><span>完成率</span></div></div>
+<section class="panel">
+<input class="search" id="q" placeholder="搜索歌曲或艺人…" oninput="render()">
+<div class="toolbar"><select id="status" onchange="render()"><option value="all">全部项目</option><option value="owned">已拥有 / 已完成</option><option value="missing">未拥有 / 未完成</option></select><select id="sort" onchange="render()"><option value="manual">手动顺序（可拖动）</option><option value="artist">按艺人分组</option><option value="name">按名称排序</option><option value="grade">按等级排序</option></select></div>
+<div id="gradeFilters" class="filters" style="display:none"></div>
+<div id="cardViews" class="tabs" style="display:none;margin:8px 0"><button id="themeViewBtn" class="active" onclick="setCardView('theme')">按主题浏览</button><button id="memberViewBtn" onclick="setCardView('member')">按成员浏览</button></div>
+<div class="actions"><button class="primary" onclick="openEditor()">＋ <span id="addLabel">添加歌曲</span></button><button id="batchCardBtn" onclick="openBatchCards()" style="display:none">批量添加卡牌</button><span id="activeMonthLabel" class="muted" style="display:none;align-self:center">当前月挑：--</span><button id="refreshMonthBtn" onclick="refreshMonthly()" style="display:none">↻ 刷新本月月挑</button><button id="completeMonthBtn" onclick="completeMonthly()" style="display:none">✓ 月挑一键完成</button><button onclick="document.getElementById('importFile').click()">导入 JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="importData(event)"></div>
+</section><div id="list"></div>
+<div class="foot">数据会自动保存在当前浏览器/设备。请定期导出 JSON 备份。卡牌图鉴支持先录入未拥有的卡，再勾选收集状态；官方完整卡牌目录尚需通过你的游戏数据或整理好的清单导入，不会凭空伪造。</div>
+</main>
+<dialog id="editor"><form id="editForm" onsubmit="saveItem(event)"><h2 id="dialogTitle">添加</h2><input id="editId" type="hidden">
+<label>艺人 / Group<input id="artist" required placeholder="例如 TWICE"></label>
+<div id="songFields"><label>歌曲名称<input id="songName" placeholder="例如 ONE SPARK"></label><label>难度 / 版本 / 备注<input id="note" placeholder="Hard、Verse 2 等"></label><label class="checklabel"><input id="songDone" type="checkbox"> 已三星 / 已完成</label><label class="checklabel"><input id="isMonthly" type="checkbox"> 本月月度挑战歌曲</label><div class="muted" style="margin-top:7px">月挑月份由你手动刷新；未刷新前会一直保留当前月份及完成进度。</div></div>
+<div id="cardFields" style="display:none">
+<div class="grid"><div class="member-nav"><label>成员 / Member<input id="member" list="memberOptions" placeholder="选择或输入成员" autocomplete="off"><datalist id="memberOptions"></datalist></label><button type="button" class="tiny" onclick="stepMember(-1)" aria-label="上一位成员">‹</button><button type="button" class="tiny" onclick="stepMember(1)" aria-label="下一位成员">›</button></div><label>主题 / Theme<input id="theme" placeholder="例如 Whiplash"></label></div><div class="quick-note">可用箭头切换该艺人已录入的成员；保存并继续可连续录入同一主题的其他成员。</div>
+<div class="grid"><label>卡牌类型<select id="type"><option>Normal</option><option>Limited</option><option>Event</option><option>季节 / 特殊</option></select></label><label>卡牌等级<select id="grade"><option>C</option><option>B</option><option>A</option><option>S</option><option>R</option></select></label></div>
+<div class="grid"><label>强化等级（可选）<input id="level" type="number" min="0" max="99" placeholder="例如 5"></label><label>获得日期（可选）<input id="date" type="date"></label></div>
+<label class="checklabel"><input id="cardOwned" type="checkbox"> 已拥有</label>
+</div>
+<div class="dialogactions"><button type="button" class="danger" id="deleteBtn" onclick="deleteItem()" style="display:none">删除</button><div class="right"><button type="button" onclick="editor.close()">取消</button><button id="saveContinueBtn" type="button" onclick="saveItem(event,true)">保存并继续</button><button class="primary" type="submit">保存</button></div></div>
+</form></dialog>
+<dialog id="batchDialog"><form method="dialog" onsubmit="saveBatchCards(event)"><h2>批量添加卡牌</h2>
+<label>艺人 / Group<input id="batchArtist" required placeholder="例如 TWICE"></label>
+<label>主题 / Theme<input id="batchTheme" required placeholder="例如 Whiplash"></label>
+<label>卡牌类型<select id="batchType"><option>Normal</option><option>Limited</option><option>Event</option><option>季节 / 特殊</option></select></label>
+<label>成员名单（每行一位成员）<textarea id="batchMembers" rows="5" style="width:100%;margin-top:6px;padding:11px;background:#100d16;color:white;border:1px solid var(--line);border-radius:10px" placeholder="Karina&#10;Giselle&#10;Winter&#10;Ningning"></textarea></label>
+<div class="dialogactions"><button type="button" onclick="batchDialog.close()">取消</button><button class="primary" type="submit">批量创建</button></div></form></dialog>
+<script>
+const KEY='ssj-companion-manager-v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{songs:[],cards:[]},tab='songs',gradeFilter='all',songView='all',cardView='theme';
+const $=id=>document.getElementById(id);
+const monthKey=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+if(!db.monthlyActiveMonth) db.monthlyActiveMonth=monthKey();
+db.songs=db.songs||[]; db.cards=db.cards||[];
+if(!db.sortOrderV6Migrated){db.songs.reverse();db.cards.reverse();db.sortOrderV6Migrated=true;}
+db.songs.forEach(x=>{if(!x.monthlyDoneByMonth){x.monthlyDoneByMonth={};if(x.monthlyDoneMonth)x.monthlyDoneByMonth[x.monthlyDoneMonth]=true;}});
+localStorage.setItem(KEY,JSON.stringify(db));
+function monthDone(x){return !!x.monthlyDoneByMonth?.[db.monthlyActiveMonth]}
+function refreshMonthly(){
+ const now=monthKey(), current=db.monthlyActiveMonth||now;
+ if(now===current){alert('当前已经是 '+current+'，无需刷新。');return}
+ if(confirm('将月度挑战月份从 '+current+' 切换到 '+now+'？\n旧月份的完成记录会保留，不会改变歌曲三星状态。')){
+   db.monthlyActiveMonth=now; save(); $('activeMonthLabel').textContent='当前月挑：'+now; alert('月挑已切换至 '+now+'。');
+ }
+}
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function switchTab(t){tab=t;gradeFilter='all';$('songsTab').classList.toggle('active',t==='songs');$('cardsTab').classList.toggle('active',t==='cards');$('songViews').style.display=t==='songs'?'flex':'none';$('completeMonthBtn').style.display=t==='songs'&&songView==='monthly'?'inline-block':'none';$('refreshMonthBtn').style.display=t==='songs'&&songView==='monthly'?'inline-block':'none';$('activeMonthLabel').style.display=t==='songs'&&songView==='monthly'?'inline-block':'none';$('activeMonthLabel').textContent='当前月挑：'+db.monthlyActiveMonth;$('q').placeholder=t==='songs'?'搜索歌曲或艺人…':'搜索成员、艺人、主题、等级、卡牌类型…';$('addLabel').textContent=t==='songs'?'添加歌曲':'添加卡牌';$('gradeFilters').style.display=t==='cards'?'flex':'none';$('cardViews').style.display=t==='cards'?'flex':'none';$('batchCardBtn').style.display=t==='cards'?'inline-block':'none';render()}
+function setSongView(v){songView=v;$('allSongsTab').classList.toggle('active',v==='all');$('monthlySongsTab').classList.toggle('active',v==='monthly');$('completeMonthBtn').style.display=v==='monthly'?'inline-block':'none';$('refreshMonthBtn').style.display=v==='monthly'?'inline-block':'none';$('activeMonthLabel').style.display=v==='monthly'?'inline-block':'none';$('activeMonthLabel').textContent='当前月挑：'+db.monthlyActiveMonth;render()}
+function completeMonthly(){let list=db.songs.filter(x=>x.isMonthly);if(!list.length){alert('当前还没有标记为月度挑战的歌曲。请先编辑歌曲并勾选“本月月度挑战歌曲”。');return}if(confirm('将 '+(db.monthlyActiveMonth||monthKey())+' 的 '+list.length+' 首月挑歌曲全部标记为已完成？这不会改变歌曲的三星记录。')){list.forEach(x=>{x.monthlyDoneByMonth=x.monthlyDoneByMonth||{};x.monthlyDoneByMonth[db.monthlyActiveMonth||monthKey()]=true});save()}}
+function render(){
+ let data=db[tab],q=$('q').value.trim().toLowerCase(),status=$('status').value,sort=$('sort').value;
+ if(tab==='songs'&&songView==='monthly')data=data.filter(x=>x.isMonthly);
+ let owned=data.filter(x=>tab==='songs'?(songView==='monthly'?monthDone(x):x.done):(x.owned||x.done)).length;
+ $('total').textContent=data.length;$('owned').textContent=owned;$('percent').textContent=(data.length?Math.round(owned/data.length*100):0)+'%';
+ $('totalLabel').textContent=tab==='songs'?(songView==='monthly'?'本月月挑歌曲':'歌曲总数'):'卡牌目录';$('ownedLabel').textContent=tab==='songs'?(songView==='monthly'?'本月已完成':'已三星'):'已拥有';
+ $('gradeFilters').innerHTML=tab==='cards'?['all','C','B','A','S','R'].map(g=>`<button class="chip ${gradeFilter===g?'on':''}" onclick="setGrade('${g}')">${g==='all'?'全部等级':g}</button>`).join(''):'';
+ let arr=data.filter(x=>{let hay=tab==='songs'?[x.artist,x.name,x.note]:[x.artist,x.member,x.theme,x.type,x.grade,x.level];let isDone=tab==='songs'?(songView==='monthly'?monthDone(x):x.done):(x.owned||x.done);return hay.join(' ').toLowerCase().includes(q)&&(status==='all'||(status==='owned'?isDone:!isDone))&&(tab!=='cards'||gradeFilter==='all'||x.grade===gradeFilter)});
+ if(sort==='name')arr.sort((a,b)=>(tab==='songs'?a.name:a.member).localeCompare(tab==='songs'?b.name:b.member));
+ if(sort==='grade'&&tab==='cards')arr.sort((a,b)=>'R S A B C'.indexOf(a.grade)-'R S A B C'.indexOf(b.grade));
+ if(sort==='artist')arr.sort((a,b)=>a.artist.localeCompare(b.artist)||((a.member||a.name||'').localeCompare(b.member||b.name||'')));
+ if(!arr.length){$('list').innerHTML='<div class="panel empty">没有找到项目。可以调整搜索条件，或添加新项目。</div>';return}
+ let groups={};arr.forEach(x=>{let k=tab==='cards'?(cardView==='theme'?(x.artist||'未分类')+' · '+(x.theme||'未命名主题'):(x.artist||'未分类')+' · '+(x.member||'未填写成员')):(x.artist||'未分类');(groups[k]??=[]).push(x)});
+ let orderKey=tab==='songs'?'songGroupOrder':(cardView==='theme'?'cardThemeGroupOrder':'cardMemberGroupOrder');let savedOrder=db[orderKey]||[];
+ let entries=Object.entries(groups).sort((a,b)=>{let ai=savedOrder.indexOf(a[0]),bi=savedOrder.indexOf(b[0]);if(ai<0&&bi<0)return 0;if(ai<0)return 1;if(bi<0)return -1;return ai-bi});
+ $('list').innerHTML=entries.map(([groupName,items],gi)=>{let n=items.filter(x=>tab==='songs'?(songView==='monthly'?monthDone(x):x.done):(x.owned||x.done)).length;let groupArtist=items[0]?.artist||'';let groupId=encodeURIComponent(groupName);return `<section class="group" data-group="${esc(groupId)}"><div class="grouphead"><div><strong>${esc(groupName)}</strong><div class="muted">${n} / ${items.length} ${tab==='songs'?'已完成':'已收集'}</div></div><div class="right"><button class="tiny movebtn" onclick="moveGroup('${esc(groupId)}',-1)" aria-label="分组上移">↑</button><button class="tiny movebtn" onclick="moveGroup('${esc(groupId)}',1)" aria-label="分组下移">↓</button><button class="tiny" onclick="openEditor('', '${esc(groupArtist)}', '${esc(items[0]?.theme||'')}', '${esc(items[0]?.member||'')}')">＋ 添加</button></div></div><div class="progress"><i style="width:${items.length?n/items.length*100:0}%"></i></div>${items.map((x,i)=>row(x,i,items.length)).join('')}</section>`}).join('');
+ wireTouchSort();
+}
+function row(x,i,total){let controls=`<span class="sort-handle" data-drag-id="${esc(x.id)}" title="长按拖动排序">⠿</span><button class="tiny movebtn" onclick="moveItem('${esc(x.id)}',-1)" ${i===0?'disabled':''} aria-label="上移">↑</button><button class="tiny movebtn" onclick="moveItem('${esc(x.id)}',1)" ${i===total-1?'disabled':''} aria-label="下移">↓</button>`;if(tab==='songs')return `<div class="item" data-item-id="${esc(x.id)}">${controls}<input type="checkbox" ${((songView==='monthly'?monthDone(x):x.done))?'checked':''} onchange="toggle('${x.id}',this.checked)"><div class="itemmain"><b>${esc(x.name)}</b><small>${esc(x.note||'歌曲')}</small></div><button class="tiny" onclick="openEditor('${x.id}')">编辑</button></div>`;return `<div class="item" data-item-id="${esc(x.id)}">${controls}<input type="checkbox" ${x.owned?'checked':''} onchange="toggle('${x.id}',this.checked)"><div class="itemmain"><b>${esc(x.member||'未填写成员')}</b><small>${esc(x.theme||'未命名主题')} · ${esc(x.type||'Normal')}${x.level!==''&&x.level!=null?' · Lv.'+esc(x.level):''}</small></div><span class="grade">${esc(x.grade||'C')}</span><button class="tiny" onclick="openEditor('${x.id}')">编辑</button></div>`}
+function moveItem(id,delta){let a=db[tab],i=a.findIndex(x=>x.id===id);if(i<0)return;let item=a[i],key=tab==='cards'?(cardView==='theme'?(item.artist||'未分类')+' · '+(item.theme||'未命名主题'):(item.artist||'未分类')+' · '+(item.member||'未填写成员')):(item.artist||'未分类');let peers=a.map((x,n)=>({x,n,key:tab==='cards'?(cardView==='theme'?(x.artist||'未分类')+' · '+(x.theme||'未命名主题'):(x.artist||'未分类')+' · '+(x.member||'未填写成员')):(x.artist||'未分类')})).filter(v=>v.key===key).map(v=>v.n);let pos=peers.indexOf(i),target=peers[pos+delta];if(target==null)return;[a[i],a[target]]=[a[target],a[i]];save()}
+function moveGroup(encoded,delta){let key=decodeURIComponent(encoded),orderKey=tab==='songs'?'songGroupOrder':(cardView==='theme'?'cardThemeGroupOrder':'cardMemberGroupOrder');let groups=[...new Set(db[tab].map(x=>tab==='cards'?(cardView==='theme'?(x.artist||'未分类')+' · '+(x.theme||'未命名主题'):(x.artist||'未分类')+' · '+(x.member||'未填写成员')):(x.artist||'未分类')))];let order=db[orderKey]||[];groups.forEach(g=>{if(!order.includes(g))order.push(g)});let i=order.indexOf(key),j=i+delta;if(i<0||j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];db[orderKey]=order;save()}
+function wireTouchSort(){let active=null,timer=null,startY=0;document.querySelectorAll('.sort-handle').forEach(handle=>{handle.onpointerdown=e=>{if(e.pointerType==='mouse')return;let row=handle.closest('.item');startY=e.clientY;timer=setTimeout(()=>{active=row;row.classList.add('dragging');handle.setPointerCapture?.(e.pointerId)},260)};handle.onpointermove=e=>{if(!timer&&!active)return;if(!active)return;let target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.item');if(target&&target!==active&&target.parentElement===active.parentElement){let r=target.getBoundingClientRect();if(e.clientY<r.top+r.height/2)target.before(active);else target.after(active)}};let end=()=>{clearTimeout(timer);timer=null;if(active){active.classList.remove('dragging');let ids=[...active.parentElement.querySelectorAll('.item[data-item-id]')].map(n=>n.dataset.itemId);let a=db[tab],slots=[];a.forEach((x,i)=>{if(ids.includes(x.id))slots.push(i)});ids.forEach((id,k)=>{let x=a.find(v=>v.id===id);a[slots[k]]=x});save();active=null}};handle.onpointerup=end;handle.onpointercancel=end;handle.oncontextmenu=e=>e.preventDefault()})}
+function setGrade(g){gradeFilter=g;render()}
+function setCardView(v){cardView=v;$('themeViewBtn').classList.toggle('active',v==='theme');$('memberViewBtn').classList.toggle('active',v==='member');render()}
+function openBatchCards(){$('batchArtist').value='';$('batchTheme').value='';$('batchType').value='Normal';$('batchMembers').value='';$('batchDialog').showModal()}
+function saveBatchCards(e){e.preventDefault();let artist=$('batchArtist').value.trim(),theme=$('batchTheme').value.trim(),type=$('batchType').value,members=[...new Set($('batchMembers').value.split(/[,，\r\n]+/).map(x=>x.trim()).filter(Boolean))];if(!members.length)return alert('请至少输入一位成员');let added=0;[...members].reverse().forEach(member=>{let exists=db.cards.some(x=>x.artist.toLowerCase()===artist.toLowerCase()&&x.theme.toLowerCase()===theme.toLowerCase()&&x.member.toLowerCase()===member.toLowerCase()&&x.type===type);if(!exists){db.cards.unshift({id:crypto.randomUUID(),artist,member,theme,type,grade:'C',level:'',date:'',owned:false});added++}});$('batchDialog').close();save();alert('新增 '+added+' 张卡牌；重复项目已跳过。')}
+function toggle(id,v){let x=db[tab].find(x=>x.id===id);if(x){if(tab==='songs'){if(songView==='monthly'){x.monthlyDoneByMonth=x.monthlyDoneByMonth||{};if(v)x.monthlyDoneByMonth[db.monthlyActiveMonth||monthKey()]=true;else delete x.monthlyDoneByMonth[db.monthlyActiveMonth||monthKey()]}else x.done=v}else x.owned=v;save()}}
+function openEditor(id='',artist='',prefillTheme='',prefillMember=''){
+ let x=id?db[tab].find(x=>x.id===id):{};
+ $('editForm').reset();$('editId').value=id;$('artist').value=x.artist||artist;$('deleteBtn').style.display=id?'block':'none';
+ $('songFields').style.display=tab==='songs'?'block':'none';$('cardFields').style.display=tab==='cards'?'block':'none';
+ $('dialogTitle').textContent=(id?'编辑':'添加')+(tab==='songs'?'歌曲':'卡牌');$('saveContinueBtn').style.display=tab==='cards'?'inline-block':'none';
+ if(tab==='songs'){$('songName').value=x.name||'';$('note').value=x.note||'';$('songDone').checked=!!x.done;$('isMonthly').checked=!!x.isMonthly}
+ else{$('member').value=x.member||prefillMember;$('theme').value=x.theme||prefillTheme;refreshMemberOptions();$('type').value=x.type||'Normal';$('grade').value=x.grade||'C';$('level').value=x.level??'';$('date').value=x.date||'';$('cardOwned').checked=!!x.owned}
+ $('editor').showModal()
+}
+function knownMembers(){let artist=$('artist').value.trim().toLowerCase();return [...new Set(db.cards.filter(x=>(x.artist||'').toLowerCase()===artist).map(x=>x.member).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+function refreshMemberOptions(){let list=knownMembers();$('memberOptions').innerHTML=list.map(x=>`<option value="${esc(x)}"></option>`).join('')}
+function stepMember(delta){let list=knownMembers();let current=$('member').value.trim();if(!list.length)return alert('这个艺人还没有已录入成员，请先手动输入并保存一张卡。');let i=list.indexOf(current);let next=i<0?(delta>0?0:list.length-1):(i+delta+list.length)%list.length;$('member').value=list[next]}
+function saveItem(e,keepOpen=false){e.preventDefault();let id=$('editId').value;let continuing=keepOpen&&!id;
+ if(tab==='songs'){let old=db.songs.find(v=>v.id===id);let x={id:id||crypto.randomUUID(),artist:$('artist').value.trim(),name:$('songName').value.trim(),note:$('note').value.trim(),done:$('songDone').checked,isMonthly:$('isMonthly').checked,monthlyDoneByMonth:old?.monthlyDoneByMonth||((old?.monthlyDoneMonth)?{[old.monthlyDoneMonth]:true}:{})};if(!x.name)return alert('请填写歌曲名称');upsert(x)}
+ else{let x={id:id||crypto.randomUUID(),artist:$('artist').value.trim(),member:$('member').value.trim(),theme:$('theme').value.trim(),type:$('type').value,grade:$('grade').value,level:$('level').value,date:$('date').value,owned:$('cardOwned').checked};if(!x.member||!x.theme)return alert('请填写成员和主题');upsert(x)}
+ if(continuing&&tab==='cards'){let oldMember=$('member').value.trim(),list=knownMembers(),idx=list.indexOf(oldMember);$('editId').value='';$('dialogTitle').textContent='添加卡牌';$('deleteBtn').style.display='none';$('cardOwned').checked=false;$('grade').value='C';$('level').value='';$('date').value='';refreshMemberOptions();if(list.length){$('member').value=list[(idx+1)%list.length]}else $('member').value='';save();return}
+ $('editor').close();save()}
+function upsert(x){let a=db[tab],i=a.findIndex(v=>v.id===x.id);if(i<0)a.unshift(x);else a[i]=x}
+function deleteItem(){let id=$('editId').value;if(confirm('确定删除这条记录？')){db[tab]=db[tab].filter(x=>x.id!==id);$('editor').close();save()}}
+function exportData(){let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),...db},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SSJ-Companion-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.songs)||!Array.isArray(d.cards))throw Error();if(confirm('将把文件中的新项目合并进现有数据库；重复项目会跳过，不覆盖已有收集状态和等级。继续？')){let addedSongs=0,addedCards=0;d.songs.forEach(x=>{let exists=db.songs.some(y=>y.artist.toLowerCase()===String(x.artist).toLowerCase()&&y.name.toLowerCase()===String(x.name).toLowerCase());if(!exists){db.songs.unshift({...x,id:crypto.randomUUID(),isMonthly:!!x.isMonthly,monthlyDoneByMonth:x.monthlyDoneByMonth||((x.monthlyDoneMonth)?{[x.monthlyDoneMonth]:true}:{})});addedSongs++}});d.cards.forEach(x=>{let exists=db.cards.some(y=>y.artist.toLowerCase()===String(x.artist).toLowerCase()&&y.member.toLowerCase()===String(x.member).toLowerCase()&&y.theme.toLowerCase()===String(x.theme).toLowerCase()&&String(y.type||'')===String(x.type||''));if(!exists){db.cards.unshift({...x,id:crypto.randomUUID()});addedCards++}});save();alert('合并完成：新增歌曲 '+addedSongs+' 首，新增卡牌 '+addedCards+' 张。重复项目已跳过。')}}catch(err){alert('文件格式不正确。请使用本程序导出的 JSON 文件。')}e.target.value=''};r.readAsText(f)}
+// 页面每次打开都会从 localStorage 恢复数据；所有编辑通过 save() 即时持久化。
+render();
+</script></body></html>
